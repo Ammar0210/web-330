@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!--
+      Pragmatic JavaScript
+      Chapter 2
+      Programming Assignment: Callback Functions
+
+      Author: Ammar Ahmed
+      Date: November 16, 2026
+      Filename: index.html
+    -->
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Practice JavaScript callbacks by reserving a restaurant table in a demo application." />
+    <title>Table Reservation | Ember & Oak</title>
+    <link rel="stylesheet" type="text/css" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="site-header">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">✦</span>
+          <div>
+            <span class="brand-name">EMBER <span class="ampersand">&amp;</span> OAK</span>
+            <span class="brand-label">A TABLE WORTH GATHERING AROUND</span>
+          </div>
+        </div>
+        <span class="header-note">DINING RESERVATIONS · DEMO</span>
+      </header>
+
+      <section class="intro" aria-labelledby="pageTitle">
+        <p class="eyebrow">YOUR SEAT AWAITS</p>
+        <h1 id="pageTitle">Make room for <em>something special.</em></h1>
+        <p class="intro-copy">Choose a table, tell us your name, and we'll confirm your reservation. A simple demonstration of JavaScript callback functions.</p>
+      </section>
+
+      <div class="content-grid">
+        <section class="panel booking-panel" aria-labelledby="formTitle">
+          <div class="panel-heading">
+            <span class="section-count">01 / REQUEST A TABLE</span>
+            <h2 id="formTitle">Reserve your place</h2>
+            <p>Enter your details to book an available table.</p>
+          </div>
+
+          <form id="reservationForm">
+            <div class="field">
+              <label for="name">Your name</label>
+              <input id="name" name="name" type="text" autocomplete="name" maxlength="80" placeholder="e.g., Alex Morgan" required />
+            </div>
+            <div class="field">
+              <label for="tableNumber">Table number</label>
+              <input id="tableNumber" name="tableNumber" type="number" min="1" max="8" step="1" placeholder="Choose a table from 1 to 8" required />
+              <p class="field-help">You can type a number or select a table on the right.</p>
+            </div>
+            <button id="reserveButton" class="primary-button" type="submit">
+              Reserve Table <span aria-hidden="true">↗</span>
+            </button>
+          </form>
+          <p id="message" class="feedback" role="status" aria-live="polite" aria-atomic="true"></p>
+          <p class="disclaimer">Class project: reservations are stored in memory only and reset when you refresh the page.</p>
+        </section>
+
+        <section class="panel availability-panel" aria-labelledby="availabilityTitle">
+          <div class="panel-heading">
+            <span class="section-count">02 / FLOOR PLAN</span>
+            <h2 id="availabilityTitle">Choose your table</h2>
+            <p>Explore seating and availability below.</p>
+          </div>
+          <div class="legend" aria-label="Availability key">
+            <span><i class="status-dot available-dot" aria-hidden="true"></i> Available</span>
+            <span><i class="status-dot reserved-dot" aria-hidden="true"></i> Reserved</span>
+          </div>
+          <div id="availabilityGrid" class="table-grid" aria-label="Restaurant tables"></div>
+          <div class="floor-note"><span aria-hidden="true">✧</span> A good table makes a great evening.</div>
+        </section>
+      </div>
+      <footer class="site-footer">WEB330 · Enterprise JavaScript II · Chapter 2: Callback Functions</footer>
+    </main>
+  </body>
+</html>

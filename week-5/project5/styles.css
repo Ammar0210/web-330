@@ -1,0 +1,129 @@
+/*
+  Pragmatic JavaScript
+  Chapter 2
+  Programming Assignment: Callback Functions
+
+  Author: Ammar Ahmed
+  Date: November 16, 2026
+  Filename: styles.css
+*/
+
+:root {
+  color-scheme: dark;
+  --background: #10191b;
+  --panel: #192426;
+  --panel-deep: #142022;
+  --line: #334244;
+  --text: #f6f1e7;
+  --muted: #a2aea9;
+  --accent: #e3b97a;
+  --accent-dark: #b5874e;
+  --green: #9bd0b1;
+  --red: #db928f;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(ellipse at 86% -30%, #2f4440 0, transparent 55%), var(--background);
+  color: var(--text);
+  font-family: "Segoe UI", Arial, sans-serif;
+  line-height: 1.55;
+}
+
+.page-shell { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
+
+.site-header {
+  min-height: 106px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand { display: flex; align-items: center; gap: 14px; }
+.brand-mark { color: var(--accent); font-size: 34px; line-height: 1; }
+.brand-name { display: block; font-family: Georgia, serif; font-size: 23px; letter-spacing: .13em; }
+.ampersand { color: var(--accent); }
+.brand-label { display: block; font-size: 9px; color: var(--muted); letter-spacing: .24em; margin-top: 1px; }
+.header-note { color: var(--muted); letter-spacing: .16em; font-size: 10px; }
+
+.intro { padding: 64px 0 48px; max-width: 720px; }
+.eyebrow, .section-count { color: var(--accent); font-size: 11px; font-weight: 700; letter-spacing: .21em; }
+.intro h1 { font-family: Georgia, serif; font-size: clamp(38px, 5vw, 60px); line-height: 1.12; letter-spacing: -.035em; font-weight: 400; margin: 14px 0 20px; }
+.intro h1 em { color: var(--accent); font-weight: 400; }
+.intro-copy { color: var(--muted); font-size: 15px; margin: 0; max-width: 565px; }
+
+.content-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+.panel { background: linear-gradient(155deg, #1c2a2b, var(--panel-deep)); border: 1px solid var(--line); border-radius: 12px; padding: 34px; min-height: 508px; box-shadow: 0 15px 35px #00000020; }
+.panel-heading { border-bottom: 1px solid var(--line); padding-bottom: 25px; margin-bottom: 26px; }
+.panel-heading h2 { font: normal 31px/1.25 Georgia, serif; margin: 10px 0 8px; }
+.panel-heading p { color: var(--muted); margin: 0; font-size: 14px; }
+
+.field { margin-bottom: 23px; }
+.field label { display: block; font-size: 13px; font-weight: 650; margin-bottom: 9px; }
+.field input {
+  display: block;
+  width: 100%;
+  padding: 14px 15px;
+  border: 1px solid #546260;
+  border-radius: 5px;
+  background: #101c1e;
+  color: var(--text);
+  font: 15px "Segoe UI", Arial, sans-serif;
+  transition: border-color .15s, box-shadow .15s;
+}
+.field input::placeholder { color: #7b8d8b; }
+.field input:focus { border-color: var(--accent); outline: 2px solid #e3b97a44; outline-offset: 1px; }
+.field-help { color: var(--muted); margin: 7px 0 0; font-size: 11px; }
+
+.primary-button { border: none; border-radius: 5px; background: var(--accent); color: #1b2828; padding: 15px 18px; font-size: 13px; font-weight: 750; letter-spacing: .055em; width: 100%; display: flex; justify-content: space-between; cursor: pointer; }
+.primary-button:hover:not(:disabled) { background: #f0c98f; }
+.primary-button:disabled { opacity: .58; cursor: wait; }
+.primary-button span { font-size: 19px; line-height: 1; }
+
+.feedback { display: none; margin: 18px 0 0; padding: 12px 14px; border-radius: 5px; font-size: 13px; }
+.feedback.success { display: block; color: #c7ecd4; background: #17392b; border: 1px solid #416e56; }
+.feedback.error { display: block; color: #f4c8c5; background: #3e2427; border: 1px solid #7f4c4b; }
+.feedback.pending { display: block; color: #f6dbad; background: #40331e; border: 1px solid #786039; }
+.disclaimer { color: var(--muted); margin: 25px 0 0; font-size: 11px; line-height: 1.6; }
+
+.legend { display: flex; gap: 24px; margin-bottom: 19px; color: var(--muted); font-size: 12px; }
+.legend span { display: inline-flex; gap: 8px; align-items: center; }
+.status-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.available-dot { background: var(--green); }
+.reserved-dot { background: var(--red); }
+
+.table-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; }
+.table-option { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 3px; min-height: 114px; background: #223333; color: var(--text); border: 1px solid #4b625c; border-radius: 6px; padding: 9px 4px; cursor: pointer; font-family: inherit; }
+.table-option:hover:not(:disabled), .table-option[aria-pressed="true"] { border-color: var(--accent); background: #36433b; box-shadow: inset 0 0 0 1px #e3b97a66; }
+.table-option:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.table-option:disabled { opacity: .52; cursor: not-allowed; background: #23292b; border-color: #3f4645; }
+.table-icon { font-size: 19px; line-height: 1.1; color: var(--accent); }
+.table-name { font-size: 10px; letter-spacing: .1em; font-weight: 700; }
+.table-capacity { font-size: 10px; color: var(--muted); }
+.table-status { font-size: 9px; color: var(--green); font-weight: 700; letter-spacing: .08em; }
+.table-option.is-reserved .table-status { color: var(--red); }
+.floor-note { color: var(--muted); margin: 23px 0 0; padding: 17px 4px 0; border-top: 1px solid var(--line); text-align: center; font-family: Georgia, serif; font-size: 13px; font-style: italic; }
+.floor-note span { color: var(--accent); margin-right: 5px; }
+.site-footer { padding: 34px 0; text-align: center; font-size: 11px; color: #8a9b96; letter-spacing: .05em; }
+
+@media (max-width: 850px) {
+  .content-grid { grid-template-columns: 1fr; }
+  .panel { min-height: unset; }
+  .table-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 500px) {
+  .page-shell { width: min(100% - 30px, 1120px); }
+  .site-header { min-height: 88px; }
+  .brand-name { font-size: 18px; }
+  .brand-label { font-size: 8px; }
+  .header-note { display: none; }
+  .intro { padding: 42px 0 30px; }
+  .panel { padding: 24px 19px; }
+  .panel-heading h2 { font-size: 27px; }
+  .table-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
