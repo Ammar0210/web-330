@@ -1,0 +1,79 @@
+/*
+  Pragmatic JavaScript
+  Programming Assignment
+
+  Author: Ammar Ahmed
+  Date: November 30, 2026
+  Filename: styles.css
+*/
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #101827;
+  color: #eaf0f7;
+  font: 16px/1.55 system-ui, -apple-system, Segoe UI, sans-serif;
+  display: grid;
+  place-items: center;
+  padding: 32px 16px;
+}
+.form-container {
+  width: min(100%, 650px);
+  padding: clamp(24px, 5vw, 44px);
+  border: 1px solid #35445d;
+  border-radius: 18px;
+  background: #1b2940;
+  box-shadow: 0 18px 65px rgba(0, 0, 0, .26);
+}
+.page-header h1 { margin: 0 0 6px; font-size: clamp(28px, 5vw, 38px); }
+.page-header p { margin: 0 0 25px; color: #b5c4d8; }
+.page-header .eyebrow { margin-bottom: 8px; color: #79d4c5; font-size: 12px; font-weight: 700; letter-spacing: .12em; }
+label { display: block; font-weight: 600; margin-bottom: 8px; }
+.search-row { display: flex; gap: 10px; }
+input {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid #627490;
+  border-radius: 10px;
+  padding: 12px 14px;
+  background: #f7faff;
+  color: #182435;
+  font: inherit;
+}
+button {
+  border: 0;
+  border-radius: 10px;
+  padding: 12px 22px;
+  background: #57cdb8;
+  color: #0d2630;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+button:hover:not(:disabled) { background: #7ae5d0; }
+button:disabled { cursor: progress; opacity: .6; }
+input:focus-visible, button:focus-visible { outline: 3px solid #f5cd73; outline-offset: 2px; }
+.hint { color: #aabbd0; font-size: 13px; margin-top: 12px; }
+#movie-info {
+  margin-top: 26px;
+  padding: 24px;
+  background: #253751;
+  border-left: 4px solid #57cdb8;
+  border-radius: 10px;
+}
+#movie-info[hidden] { display: none; }
+#movie-title { margin: 0 0 10px; font-size: 24px; }
+#movie-info p { margin: 7px 0; }
+#error-message:not(:empty) {
+  margin-top: 20px;
+  padding: 14px;
+  border: 1px solid #c86b6b;
+  border-radius: 9px;
+  background: #542f3b;
+  color: #ffe0e0;
+}
+@media (max-width: 520px) {
+  .search-row { flex-direction: column; }
+  button { width: 100%; }
+}

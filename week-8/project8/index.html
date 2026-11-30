@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Movie Lookup | WEB330 Week 8</title>
+    <!--
+      Pragmatic JavaScript
+      Programming Assignment
+
+      Author: Ammar Ahmed
+      Date: November 30, 2026
+      Filename: index.html
+    -->
+    <link rel="stylesheet" type="text/css" href="styles.css" />
+  </head>
+  <body>
+    <div class="form-container">
+      <header class="page-header">
+        <p class="eyebrow">WEB330 · WEEK 8</p>
+        <h1>Movie Lookup</h1>
+        <p>Find a film and view its director, release year, and synopsis.</p>
+      </header>
+      <form id="movie-form">
+        <label for="title-input">Movie title</label>
+        <div class="search-row">
+          <input type="text" id="title-input" placeholder="Enter movie title" autocomplete="off" />
+          <button type="submit">Search</button>
+        </div>
+      </form>
+      <p class="hint">Try: Inception, Interstellar, The Matrix, Spirited Away, or Casablanca.</p>
+      <div id="movie-info" hidden aria-live="polite">
+        <h2 id="movie-title"></h2>
+        <p id="movie-director"></p>
+        <p id="movie-year"></p>
+        <p id="movie-synopsis"></p>
+      </div>
+      <p id="error-message" role="status" aria-live="polite"></p>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
