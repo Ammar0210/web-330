@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Community Library Book Finder</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="page">
+    <header class="page-header">
+      <p class="eyebrow">WEB330 • Assignment 9.2</p>
+      <h1>Community Library Book Finder</h1>
+      <p>Look up a sample book by its code. Each search simulates an asynchronous request.</p>
+    </header>
+
+    <section class="panel" aria-labelledby="find-heading">
+      <h2 id="find-heading">Find a book</h2>
+      <form id="book-form">
+        <label for="book-code">Book code</label>
+        <div class="form-row">
+          <input id="book-code" name="book-code" type="text" list="book-codes"
+                 placeholder="e.g., BK-101" autocomplete="off" required>
+          <button id="search-button" type="submit">Find Book</button>
+        </div>
+        <datalist id="book-codes">
+          <option value="BK-101"></option>
+          <option value="BK-102"></option>
+          <option value="BK-103"></option>
+        </datalist>
+        <p class="hint">Try BK-101, BK-102, or BK-103. Enter BK-999 to test the error case.</p>
+      </form>
+      <p id="message" class="message" aria-live="polite"></p>
+    </section>
+
+    <section id="book-result" class="panel result" aria-labelledby="result-heading" hidden>
+      <h2 id="result-heading">Book details</h2>
+      <dl>
+        <div><dt>Title</dt><dd id="book-title"></dd></div>
+        <div><dt>Author</dt><dd id="book-author"></dd></div>
+        <div><dt>Genre</dt><dd id="book-genre"></dd></div>
+        <div><dt>Availability</dt><dd id="book-availability"></dd></div>
+      </dl>
+    </section>
+  </main>
+</body>
+</html>
